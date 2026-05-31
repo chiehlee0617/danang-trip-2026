@@ -1,400 +1,598 @@
-<!DOCTYPE html>
+import os
+
+# ==========================================
+# 1. 純資料區（採用您提供的新圖片資料）
+# ==========================================
+TRIP_INFO = {
+    "title": "峴港·巴拿山·會安 專屬六人盛夏之旅",
+    "date": "2026/07/31 ~ 2026/08/03 (4天3夜)",
+}
+
+ITINERARY = {
+    "Day 1 (7/31 五) | 峴港啟航、美溪黃昏與限定龍橋夜": {
+        "schedule": [
+            {
+                "time": "09:45 - 12:00",
+                "title": "飛機起飛 ✈️",
+                "desc": "搭乘班機前往峴港國際機場。",
+            },
+            {
+                "time": "12:00 - 13:30",
+                "title": "抵達峴港、出關並前往飯店",
+                "desc": "出關完成後搭乘 GrabCar 前往飯店寄存行李。",
+            },
+            {
+                "time": "13:30 - 15:00",
+                "title": "午餐：Thìa Gỗ Restaurant",
+                "link": "https://maps.google.com/?q=Thia+Go+Restaurant+Danang",
+                "desc": "道地中越古風菜餚，推薦必點：會安風味煎餅、古法烤肉串。現場裝潢非常有味道，乾淨舒適適合拍照。",
+            },
+            {
+                "time": "15:00 - 17:30",
+                "title": "飯店休息與參觀 🛌",
+                "desc": "辦理入住飯店、換衣服，避開午後最炙熱的夏日太陽。",
+            },
+            {
+                "time": "17:30 - 18:20",
+                "title": "美溪沙灘散步 My Khe Beach",
+                "link": "https://maps.google.com/?q=My+Khe+Beach+Danang",
+                "desc": "飯店正對面就是沙灘！精選黃昏時刻氣溫最舒適，欣賞金黃色落日與細白沙灘，光線最溫柔。",
+            },
+            {
+                "time": "18:30 - 20:00",
+                "title": "頂級草本養生洗髮：Charm Spa 💆‍♀️",
+                "link": "https://maps.google.com/?q=Charm+Spa+Grand+Da+Nang",
+                "desc": "沉浸在歐式古典輕奢的精油香氛中。體驗 90 分鐘專業天然草本頭皮水療、面部提拉按摩與眼部熱敷，提供精緻吹整，美美迎接夜晚行程。",
+            },
+            {
+                "time": "20:00 - 21:00",
+                "title": "晚餐：Nhà Hàng Biển Việt 海鮮料理",
+                "link": "https://maps.google.com/?q=Nha+Hang+Bien+Viet+Danang",
+                "desc": "在地人激推的平價透明海鮮。招牌椒鹽烤大蝦和炒海瓜子必點，洗完頭正好步行或搭車迅速過來大快朵頤。",
+            },
+            {
+                "time": "21:00 - 21:30",
+                "title": "龍橋噴火表演 Dragon Bridge",
+                "link": "https://maps.google.com/?q=Dragon+Bridge+Danang",
+                "desc": "週五限定奇景！21:00 現場看巨龍噴火噴水。記得吃飽後提早 15 分鐘到橋頭附近卡位，震撼力十足。",
+            },
+            {
+                "time": "21:30+",
+                "title": "深夜放鬆：高空微醺 🥂",
+                "desc": "看完龍橋表演後返回飯店，直接上頂樓高空酒吧吹海風、喝調酒，俯瞰美溪沙灘的無敵璀璨夜景，完美結束第一天。",
+            },
+        ],
+        "images": [
+            {
+                "url": "https://lilystravelagency.tw/wp-content/uploads/2025/10/image10-3.jpg",
+                "desc": "美溪沙灘 蔚藍海景白沙灘",
+            },
+            {
+                "url": "https://starworldtour.com/wp-content/uploads/2025/02/DragonBridgeFire-28.jpg",
+                "desc": "龍橋璀璨夜色與週末噴火奇景",
+            },
+        ],
+    },
+    "Day 2 (8/1 六) | 震撼巴拿山一日遊、高空城堡大冒險": {
+        "schedule": [
+            {
+                "time": "06:30 - 07:30",
+                "title": "飯店早餐 ☕️",
+                "desc": "享用飯店晨間美食，補滿體力。",
+            },
+            {
+                "time": "07:30 - 08:30",
+                "title": "包車出發前往巴拿山 Ba Na Hills",
+                "link": "https://maps.google.com/?q=Ba+Na+Hills",
+                "desc": "07:30 發車，完美避開 09:30 抵達的旅行團海流。一路上可以在車上補眠，車程約一小時。",
+            },
+            {
+                "time": "08:30 - 12:00",
+                "title": "跨世紀景觀：高空纜車 ➔ 佛手黃金橋",
+                "desc": "率先登上黃金佛手橋拍照，此時霧氣初散、人潮最少。可以拍到空曠的壯麗美景。",
+            },
+            {
+                "time": "12:00 - 13:00",
+                "title": "午餐：山頂景區餐廳",
+                "desc": "於法國村內精選多國百匯或德式啤酒屋自由用餐。",
+            },
+            {
+                "time": "13:00 - 15:30",
+                "title": "法式復古小鎮 French Village 雲端探險",
+                "desc": "中世紀歐式古堡、高山過山車（Alpine Coaster）、室內巨型遊樂園爽玩。山頂氣溫涼爽，大約比平地低5-8度。",
+            },
+            {
+                "time": "15:30 - 17:30",
+                "title": "下山纜車 ➔ 返回市區飯店盥洗",
+                "desc": "安全下山、回飯店洗去疲憊，準備吃晚餐。",
+            },
+            {
+                "time": "18:00+",
+                "title": "晚餐：NHÀ BẾP CHỢ HÀN (韓市場廚房)",
+                "link": "https://maps.google.com/?q=NHA+BEP+CHO+HAN",
+                "desc": "人氣超高，推薦：蔥油大扇貝、現烤大蝦、越式特色炒飯。乾淨衛生且味道非常符合台灣人口味。",
+            },
+        ],
+        "images": [
+            {
+                "url": "https://mkadventures.tw/wp-content/uploads/2026/01/b1836aaa94f988ba20557cf1f864718f.webp",
+                "desc": "雲霧之巔 巴拿山黃金佛手橋",
+            },
+            {
+                "url": "https://api.cosmopolitan.com.hk/var/site/storage/images/honeymoon-in-vietnam-banahills/fantasy-park/3324970-1-chi-HK/fantasy-park.jpg",
+                "desc": "法式山城 復古童話歐洲小鎮",
+            }
+        ],
+    },
+    "Day 3 (8/2 日) | 會安古鎮黃色美學、流光水燈之夜": {
+        "schedule": [
+            {
+                "time": "09:30 - 12:00",
+                "title": "會安古鎮深度漫遊 Hoi An Town",
+                "link": "https://maps.google.com/?q=Hoi+An+Ancient+Town",
+                "desc": "慢步黃色古牆、逛文青手工皮件與五彩燈籠店。早上的會安相對安靜，適合慢慢散步。",
+            },
+            {
+                "time": "12:00 - 14:00",
+                "title": "午餐：Morning Glory Origin",
+                "link": "https://maps.google.com/?q=Morning+Glory+Origin+Hoi+An",
+                "desc": "殿堂級老店！必點白玫瑰、高樓麵、特色炸餛飩。環境古色古香且有冷氣。",
+            },
+            {
+                "time": "14:00 - 15:00",
+                "title": "下午茶：Faifo Coffee 天台俯瞰",
+                "link": "https://maps.google.com/?q=Faifo+Coffee+Hoi+An",
+                "desc": "直奔超夯三樓露台，拍經典的會安層疊黃色屋頂全景。建議點一杯傳統椰子咖啡或滴漏咖啡消暑。",
+            },
+            {
+                "time": "15:00 - 16:30",
+                "title": "會安特色精緻古風 Spa 享樂 💆‍♀️",
+                "desc": "享受當地知名草本按摩（如：Metta Spa），在高溫午後躲進冷氣房極致放鬆。",
+            },
+            {
+                "time": "16:30 - 19:00",
+                "title": "秋盆河夕陽 ➔ 傳統小船夜放水燈",
+                "desc": "入夜後萬盞燈籠同時亮起。搭乘手搖木船，在秋盆河畔放水燈求願，體驗最浪漫的會安之夜。",
+            },
+            {
+                "time": "19:00 - 20:30",
+                "title": "晚餐：Mango Mango 河畔絕景餐廳",
+                "link": "https://maps.google.com/?q=Mango+Mango+Hoi+An",
+                "desc": "秋盆河夜景第一排，主打高質感新穎越式創意料理。可以邊吃邊欣賞窗外熱鬧的燈籠夜景與船隻。",
+            },
+            {
+                "time": "20:30 - 22:00",
+                "title": "結束包車、平安返抵峴港飯店",
+                "desc": "舒適乘車返回市區飯店休息，沿途可以欣賞夜間的峴港海岸線。",
+            },
+        ],
+        "images": [
+            {
+                "url": "https://www.agoda.com/wp-content/uploads/2024/05/hoi-an-1-1244x700.jpg",
+                "desc": "會安古鎮 百年黃牆與絕美燈籠街",
+            },
+            {
+                "url": "https://today-obs.line-scdn.net/0hNCzF3hifEWxHPw_oQAZuO39pHR10WQtlZQ4NWGU8G1tpE15tKQpCD2FsH0BiDlJuZ1xeWTFtGlRoCFAzeQ/w1200",
+                "desc": "秋盆河畔 夢幻流光水燈之夜",
+            }
+        ],
+    },
+    "Day 4 (8/3 一) | 極致工業風咖啡、春捲圓滿收尾": {
+        "schedule": [
+            {
+                "time": "10:00 - 11:30",
+                "title": "晨間沙灘最後巡禮 🌊",
+                "desc": "踩踩細沙，享受峴港最後一抹晨光。也可以在飯店悠閒收拾行李。",
+            },
+            {
+                "time": "11:30 - 12:15",
+                "title": "飯店退房、行李寄存辦理",
+                "desc": "輕鬆辦理完成，迎接最後一輪美食。",
+            },
+            {
+                "time": "12:15 - 13:30",
+                "title": "午餐：Bếp Cuốn Da Nang",
+                "link": "https://maps.google.com/?q=Bep+Cuon+Da+Nang",
+                "desc": "網美庭園風，招牌菜是超巨型精緻越式春捲大拼盤。動手自己包春捲，好玩又好吃！",
+            },
+            {
+                "time": "13:40 - 15:00",
+                "title": "極致感官：43 Factory Coffee Roaster",
+                "link": "https://maps.google.com/?q=43+Factory+Coffee+Roaster+Danang",
+                "desc": "全城最強、懸空玻璃屋精品單品咖啡聖地。建築設計極具工業極簡風，周圍被水池包圍，咖啡豆都是自家烘焙的精品等級。",
+            },
+            {
+                "time": "15:00 - 15:30",
+                "title": "返飯店提行李 ➔ 飛速抵達機場",
+                "desc": "市區至機場僅 15 分鐘，時間充裕不慌忙。提早兩小時到機場辦理登機。 ",
+            },
+            {
+                "time": "17:30",
+                "title": "飛機起飛，平安返台 ✈️",
+                "desc": "滿載美好回憶與伴手禮（如腰果、咖啡、綠豆糕等）回溫暖的家。",
+            },
+        ],
+        "images": [
+            {
+                "url": "https://ak-d.tripcdn.com/images/1mi61224x92qqghus9A99.jpg?proc=source/trip",
+                "desc": "43 Factory 標誌性工業風極簡玻璃屋",
+            },
+            {
+                "url": "https://tluxe-aws.hmgcdn.com/public/article/2017/atl_20190923175245_504.JPG",
+                "desc": "懸空玻璃座位區與極致單品咖啡",
+            }
+        ],
+    },
+}
+
+HOTELS = [
+    {
+        "id": "hyatt",
+        "name": "1. Hyatt Regency Danang Resort",
+        "link": "https://maps.google.com/?q=Hyatt+Regency+Danang",
+        "img": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAH6g44-FaIPQkJCmgSdeTc8UQFS6HUNUaSiTUY7SIkU06lJusUT3wCO2n8Yz9jVmfnwRCTcf4lfsMzQo2X1vorExL8l_gdwH1EmOB1tiI3pQBrQA35L7rFKchuqoWzlwMdiZjHb3yJVajEc=w324-h312-n-k-no",
+        "traffic": "🟡 交通：中等 (偏南區)",
+        "traffic_class": "badge-yellow",
+        "price": "$6,500 - $9,000",
+        "is_booked": False,
+        "bullets": [
+            "國際五星巨型奢華渡村，滿滿的椰子樹、私人大沙灘與超巨大宮殿風泳池。",
+            "極度奢華大氣、完全與世隔絕的頂級享受。",
+            "房價非常高，且進市區吃海鮮、看龍橋要多叫 15 分鐘 Grab。",
+        ],
+    },
+    {
+        "id": "voco",
+        "name": "2. voco Ma Belle Danang by IHG",
+        "link": "https://maps.google.com/?q=voco+Ma+Belle+Danang",
+        "img": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/827147178.jpg?k=325e836951462d410e989d58022e2776de7e77ed060597a90c4108c1a7ee7293&o=",
+        "traffic": "🟢 交通：優異 (沙灘一線)",
+        "traffic_class": "badge-green",
+        "price": "$3,200 - $4,500",
+        "is_booked": True,
+        "bullets": [
+            "洲際集團全新奢華潮牌。外觀是一棟摩天海景大樓，裝潢採用大膽的黃藍色交織，年輕有設計感。",
+            "頂樓高空無邊際泳池極度震撼，附設 Ciela Skybar 高空夜景酒吧。",
+            "下樓過個馬路就是美溪沙灘核心區，第一天看沙灘、去 Charm Spa 動線極度完美。",
+        ],
+    },
+    {
+        "id": "sala",
+        "name": "3. Sala Danang Beach Hotel",
+        "link": "https://maps.google.com/?q=Sala+Danang+Beach+Hotel",
+        "img": "https://lh3.googleusercontent.com/gps-cs-s/APNQkAH9kfWO38Sm8JxCOcuNSFuLNXZ494tRrjSC0JHQ72tpk8V9srVzLNGfL0qFPyNofDcmKmf9gOn7s_vEdD3sU1spUq0ennqPgDSdO_zLyL5BCFbaGr3xqQaXsQo7m293Lip9-Lb4ew=s1360-w1360-h1020-rw",
+        "traffic": "🟢 交通：極優 (黃金核心)",
+        "traffic_class": "badge-green",
+        "price": "$1,600 - $2,500",
+        "is_booked": True,
+        "bullets": [
+            "開設在沙灘第一排的經典不敗網美高空飯店。最著名的就是頂樓天際線無邊際泳池。",
+            "CP值高到爆炸，頂樓看夕陽無敵。過馬路就是海灘，離海鮮、深夜按摩都近在咫尺。",
+            "早餐時段容易遇到較多觀光客。",
+        ],
+    },
+    {
+        "id": "lesands",
+        "name": "4. Le Sands Oceanfront Danang",
+        "link": "https://maps.google.com/?q=Le+Sands+Oceanfront+Danang",
+        "img": "https://pix10.agoda.net/hotelImages/7243073/-1/2c23bff22987ee68884d4f4996df672a.png?ca=9&ce=1&s=414x232",
+        "traffic": "🟡 交通：中等 (位置偏北)",
+        "traffic_class": "badge-yellow",
+        "price": "$2,000 - $2,800",
+        "is_booked": False,
+        "bullets": [
+            "質感高雅的小豪宅風海景飯店。主打現代木質調與冷色系大理石交錯的高級低調感。",
+            "環境比 Sala 安靜許多，全房型採光好、看海視野完全沒有死角。",
+            "位於美溪沙灘最北端，每次往返市區與龍橋車程會多出 5-7 分鐘。",
+        ],
+    },
+    {
+        "id": "chavana",
+        "name": "5. Hotel Chavana Da Nang",
+        "link": "https://maps.google.com/?q=Hotel+Chavana+Da+Nang",
+        "img": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/752472769.jpg?k=68e92baccdf1c1080b1a4c05daa58422c7349aaaa87e6a210f7f0c04cb91cf3c&o=",
+        "traffic": "🟢 交通：優異 (核心二線)",
+        "traffic_class": "badge-green",
+        "price": "$1,500 - $2,200",
+        "is_booked": False,
+        "bullets": [
+            "2025 全新落成的精緻商務精品飯店。室內裝潢偏向現代輕奢、金屬線條與極簡未來感。",
+            "設施全新沒有老舊感，設備最新、乾淨，且員工服務熱情評價極高。",
+            "開在沙灘第一排正後方的巷子內，海景會被遮擋，且沒有超大露天大泳池。",
+        ],
+    },
+    {
+        "id": "ciao",
+        "name": "6. Ciao Boutique Danang",
+        "link": "https://maps.google.com/?q=Ciao+Boutique+Danang",
+        "img": "https://cf.bstatic.com/xdata/images/hotel/max1024x768/847977271.jpg?k=13594f925954fe562e3b48a16058cf702b774f26bd9b45df4108617e75ecc6e3&o=",
+        "traffic": "🟢 交通：優異 (近南側沙灘)",
+        "traffic_class": "badge-green",
+        "price": "$1,800 - $2,500",
+        "is_booked": False,
+        "bullets": [
+            "2026 年 4 月最新開幕！裝潢主打法式殖民與現代越南文青風的完美融合。",
+            "裝潢風格全網最文青有格調、絕對保證乾淨、拍照極度出片。",
+            "剛開幕不久，團隊服務流程可能仍在磨合期。",
+        ],
+    },
+]
+
+# ==========================================
+# 2. 核心 HTML 模板與 RWD 渲染引擎 (盛夏蔚藍海風版)
+# ==========================================
+html_template = f"""<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>峴港·巴拿山·會安 專屬六人盛夏之旅</title>
+    <title>{TRIP_INFO['title']}</title>
     <style>
-            :root { 
-                --primary-color: #7A8B99;   /* 🎨 莫蘭迪霧霾藍灰 */
-                --secondary-color: #F4F1EA; /* 🎨 莫蘭迪溫潤杏白 */
-                --accent-color: #A39284;    /* 🎨 莫蘭迪暮色卡其 */
-                --text-color: #4A525A;      /* 🎨 莫蘭迪碳石灰 */
-                --border-radius: 6px; 
-                --box-shadow: 0 4px 15px rgba(122, 139, 153, 0.06); 
-            }
-            body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; line-height: 1.6; color: var(--text-color); background-color: #F8F9FA; margin: 0; padding: 0; }
-            .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+            :root {{ 
+                --primary-color: #2B5F8C;   /* 🌊 核心主題色：深邃蔚藍 */
+                --secondary-color: #E6EEF4; /* 🌊 輕盈海風暖藍襯底色 */
+                --accent-color: #5B9BD5;    /* 🌊 晴空亮天藍 */
+                --text-color: #242B33;      /* 🌊 深石墨藍黑 */
+                --text-muted: #53606E;      /* 🌊 煙燻深海灰 */
+                --bg-main: #F4F7F9;         /* 🌊 清爽北歐白底色 */
+                --bg-card: #FFFFFF;         /* 🌊 卡片純白 */
+                --border-color: #DEE5EB;    /* 🌊 細緻淡藍灰邊框 */
+                --border-radius: 8px; 
+                --box-shadow: 0 4px 20px rgba(43, 95, 140, 0.08); 
+            }}
+            body {{ font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; line-height: 1.6; color: var(--text-color); background-color: var(--bg-main); margin: 0; padding: 0; }}
             
-            header { 
-                text-align: center; 
-                margin-bottom: 40px; 
-                background: linear-gradient(135deg, #8A9A86, #7A8B99); 
-                color: white; 
-                padding: 45px 20px; 
-                border-radius: var(--border-radius); 
-                box-shadow: 0 4px 12px rgba(122, 139, 153, 0.1);
-            }
-            header h1 { margin: 0; font-size: 2.2rem; letter-spacing: 2px; font-weight: 500; }
-            header p { margin: 12px 0 0 0; opacity: 0.9; font-size: 1.05rem; }
+            /* 📸 頂部大器滿版峴港主視覺圖 */
+            .top-hero-banner {{
+                width: 100%;
+                height: 380px;
+                background-image: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4)), url('https://8car.com.tw/ImgFinder/files/%E5%B7%B4%E6%8B%BF%E5%B1%B1.jpg');
+                background-size: cover;
+                background-position: center 60%;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                color: #FFFFFF;
+                text-align: center;
+                padding: 0 20px;
+                box-sizing: border-box;
+            }}
+            .top-hero-banner h1 {{ margin: 0; font-size: 2.5rem; font-weight: 600; letter-spacing: 2px; text-shadow: 0 4px 15px rgba(0,0,0,0.5); }}
+            .top-hero-banner p {{ margin: 15px 0 0 0; font-size: 1.2rem; letter-spacing: 1px; text-shadow: 0 2px 8px rgba(0,0,0,0.5); opacity: 0.95; }}
+
+            .container {{ max-width: 1200px; margin: 0 auto 40px auto; padding: 0 20px; }}
             
-            .tabs { 
+            .tabs {{ 
                 display: flex; 
                 justify-content: center; 
-                background-color: #fff; 
-                padding: 8px; 
+                background-color: var(--bg-card); 
+                padding: 6px; 
                 border-radius: var(--border-radius); 
                 box-shadow: var(--box-shadow); 
-                margin-bottom: 30px; 
-            }
-            .tab-btn { 
+                margin: 30px 0; 
+                border: 1px solid var(--border-color);
+            }}
+            .tab-btn {{ 
                 border: none; 
                 background: none; 
-                padding: 12px 35px; 
+                padding: 14px 40px; 
                 font-size: 1.1rem; 
                 font-weight: bold; 
                 cursor: pointer; 
-                color: #95A5A6; 
+                color: #798795; 
                 border-radius: var(--border-radius); 
                 transition: all 0.3s ease; 
-            }
-            .tab-btn.active { 
+            }}
+            .tab-btn.active {{ 
                 background-color: var(--primary-color); 
-                color: white; 
-                box-shadow: 0 4px 10px rgba(122, 139, 153, 0.2); 
-            }
+                color: #FFFFFF; 
+                box-shadow: 0 4px 12px rgba(43, 95, 140, 0.2); 
+            }}
             
-            .tab-content { display: none; animation: fadeIn 0.4s ease; }
-            .tab-content.active { display: block; }
-            @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+            .tab-content {{ display: none; animation: fadeIn 0.4s ease; }}
+            .tab-content.active {{ display: block; }}
+            @keyframes fadeIn {{ from {{ opacity: 0; }} to {{ opacity: 1; }} }}
             
-            .day-section { background: white; border-radius: var(--border-radius); padding: 30px; margin-bottom: 30px; box-shadow: var(--box-shadow); }
-            .day-title { color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 12px; margin-top: 0; font-size: 1.5rem; }
+            .day-section {{ background: var(--bg-card); border-radius: var(--border-radius); padding: 30px; margin-bottom: 30px; box-shadow: var(--box-shadow); border: 1px solid var(--border-color); }}
+            .day-title {{ color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 14px; margin-top: 0; font-size: 1.5rem; letter-spacing: 0.5px; }}
             
-            table { width: 100%; border-collapse: collapse; margin-top: 15px; }
-            th { background-color: var(--secondary-color); color: #5B656F; padding: 14px; text-align: left; font-weight: bold; }
-            td { padding: 14px; border-bottom: 1px solid #EBEFF2; vertical-align: top; }
-            .time-col { width: 120px; font-weight: bold; color: var(--primary-color); }
+            table {{ width: 100%; border-collapse: collapse; margin-top: 15px; }}
+            th {{ background-color: #F4F7F9; color: var(--text-color); padding: 14px; text-align: left; font-weight: bold; border-bottom: 2px solid var(--secondary-color); }}
+            td {{ padding: 15px 14px; border-bottom: 1px solid var(--border-color); vertical-align: top; color: var(--text-color); font-size: 1rem; }}
+            .time-col {{ width: 120px; font-weight: bold; color: var(--primary-color); font-size: 1.05rem; }}
             
-            .map-link { color: var(--primary-color); text-decoration: none; font-weight: bold; }
-            .map-link:hover { text-decoration: underline; color: var(--accent-color); }
+            .map-btn {{ 
+                display: inline-block; 
+                margin-top: 8px; 
+                padding: 4px 14px; 
+                background-color: #F0F4F8; 
+                color: var(--primary-color); 
+                text-decoration: none; 
+                font-size: 0.85rem; 
+                font-weight: bold; 
+                border-radius: 4px; 
+                border: 1px solid #C1D0DC; 
+                transition: all 0.2s ease; 
+            }}
+            .map-btn:hover {{ background-color: var(--primary-color); color: #FFFFFF; border-color: var(--primary-color); }}
             
-            .visual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 25px; }
-            .img-card { background: #fff; border: 1px solid #EBEFF2; border-radius: var(--border-radius); overflow: hidden; }
-            .img-placeholder { width: 100%; height: 350px; background-size: cover; background-position: center; }
-            .img-desc { padding: 15px; font-size: 0.95rem; font-weight: bold; text-align: center; border-top: 1px solid #EBEFF2; color: #7F8C8D; }
+            .visual-grid {{ 
+                display: grid; 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 20px; 
+                margin-top: 25px; 
+            }}
+            .img-card {{ background: var(--bg-main); border: 1px solid var(--border-color); border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }}
+            .img-placeholder {{ width: 100%; height: 320px; background-size: cover; background-position: center; }}
+            .img-desc {{ padding: 15px; font-size: 0.95rem; font-weight: 500; text-align: center; border-top: 1px solid var(--border-color); background-color: #FFFFFF; color: var(--text-muted); }}
             
-            .hotel-showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; margin-top: 25px; }
-            .hotel-card { background: white; border-radius: var(--border-radius); overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.02); border: 1px solid #EBEFF2; }
-            
-            /* 🛠️ 關鍵修正：加上 position: relative，並確保頂部圓角一致 */
-            .hotel-card-img { 
+            .hotel-showcase-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 25px; margin-top: 25px; }}
+            .hotel-card {{ background: var(--bg-card); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--box-shadow); border: 1px solid var(--border-color); transition: transform 0.3s ease; }}
+            .hotel-card:hover {{ transform: translateY(-4px); }}
+            .hotel-card-img {{ 
                 width: 100%; 
                 height: 220px; 
                 background-size: cover; 
                 background-position: center; 
                 position: relative; 
-                border-top-left-radius: calc(var(--border-radius) - 1px);
-                border-top-right-radius: calc(var(--border-radius) - 1px);
-            }
-            
-            /* 👑 首選標籤：絕對定位成功錨定在飯店圖片內 */
-            .hotel-tag-recommend { 
+            }}
+            .hotel-tag-booked {{ 
                 position: absolute; 
                 top: 15px; 
                 left: 15px; 
-                background-color: var(--accent-color); 
-                color: white; 
+                background-color: #D9383A; /* 🚨 醒目溫柔紅，提示預訂狀態 */
+                color: #FFFFFF; 
                 padding: 6px 14px; 
                 font-size: 0.85rem; 
                 font-weight: bold; 
                 border-radius: 4px; 
-                box-shadow: 0 2px 8px rgba(0,0,0,0.15);
-                z-index: 10;
-            }
-            .hotel-card-content { padding: 20px; }
-            .hotel-card-title { margin: 0 0 10px 0; font-size: 1.3rem; }
-            .hotel-card-title a { color: #4A525A; text-decoration: none; font-weight: bold; }
-            .hotel-card-title a:hover { text-decoration: underline; color: var(--primary-color); }
-            .hotel-meta-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-size: 0.9rem; }
-            .hotel-price { color: #9E7B66; font-size: 1.15rem; font-weight: bold; }
-            .hotel-bullets { padding-left: 18px; margin: 0; font-size: 0.95rem; color: #6F7D8C; }
-            .hotel-bullets li { margin-bottom: 6px; }
+                box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+                letter-spacing: 0.5px;
+            }}
+            .hotel-card-content {{ padding: 22px; }}
+            .hotel-card-title {{ margin: 0 0 12px 0; font-size: 1.3rem; }}
+            .hotel-card-title a {{ color: var(--text-color); text-decoration: none; font-weight: bold; }}
+            .hotel-card-title a:hover {{ color: var(--primary-color); }}
+            .hotel-meta-row {{ display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-size: 0.9rem; }}
+            .hotel-price {{ color: var(--primary-color); font-size: 1.2rem; font-weight: bold; }}
+            .hotel-bullets {{ padding-left: 18px; margin: 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.6; }}
+            .hotel-bullets li {{ margin-bottom: 8px; }}
             
-            .badge { display: inline-block; padding: 4px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; }
-            .badge-green { background-color: #E2EAE4; color: #6E8876; }
-            .badge-yellow { background-color: #F1EAE1; color: #9C8569; }
+            .badge {{ display: inline-block; padding: 5px 12px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; }}
+            .badge-green {{ background-color: #E8F5E9; color: #2E7D32; border: 1px solid #C8E6C9; }}
+            .badge-yellow {{ background-color: #FFFDE7; color: #F57F17; border: 1px solid #FFF9C4; }}
             
-            @media (max-width: 768px) { 
-                .tabs { flex-direction: column; border-radius: var(--border-radius); } 
-                .tab-btn { width: 100%; } 
-                th, td { padding: 10px; font-size: 0.9rem; } 
-                .time-col { width: 90px; } 
-                .hotel-showcase-grid { grid-template-columns: 1fr; } 
-            }
+            /* ==========================================
+               📱 超強 RWD 行動端優化
+               ========================================== */
+            @media (max-width: 768px) {{ 
+                .top-hero-banner {{ height: 260px; }}
+                .top-hero-banner h1 {{ font-size: 1.7rem; }}
+                .top-hero-banner p {{ font-size: 1rem; margin-top: 8px; }}
+
+                .container {{ padding: 0 12px; margin-bottom: 20px; }}
+                
+                .tabs {{ padding: 4px; gap: 4px; margin: 20px 0; }}
+                .tab-btn {{ width: 50%; padding: 12px 0; font-size: 1rem; text-align: center; }}
+                
+                .day-section {{ padding: 18px; margin-bottom: 20px; }}
+                .day-title {{ font-size: 1.25rem; padding-bottom: 10px; }}
+                
+                table, thead, tbody, th, td, tr {{ display: block; width: 100%; box-sizing: border-box; }}
+                thead {{ display: none; }}
+                
+                tr {{ 
+                    background-color: #F4F7F9;
+                    border: 1px solid var(--border-color);
+                    border-radius: var(--border-radius);
+                    padding: 14px;
+                    margin-bottom: 14px;
+                    box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+                }}
+                
+                td {{ padding: 0; border: none; text-align: left; margin-bottom: 8px; }}
+                td:last-child {{ margin-bottom: 0; }}
+                
+                .time-col {{ 
+                    display: inline-block;
+                    width: auto;
+                    background-color: var(--primary-color);
+                    color: #FFFFFF;
+                    padding: 3px 10px;
+                    border-radius: 4px;
+                    font-size: 0.85rem;
+                    margin-bottom: 10px;
+                }}
+                
+                td strong {{ display: block; font-size: 1.1rem; color: var(--text-color); margin-bottom: 6px; }}
+                td:nth-child(3) {{ font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; border-top: 1px dashed #C1D0DC; padding-top: 10px; margin-top: 6px; }}
+                
+                .map-btn {{ display: block; text-align: center; margin-top: 10px; padding: 8px 0; background-color: #FFFFFF; }}
+                
+                .visual-grid {{ grid-template-columns: 1fr; gap: 15px; }}
+                .img-placeholder {{ height: 230px; }}
+                .hotel-showcase-grid {{ grid-template-columns: 1fr; gap: 20px; }}
+            }}
     </style>
 </head>
 <body>
+
+<div class="top-hero-banner">
+    <h1>{TRIP_INFO['title']}</h1>
+    <p>🗓 {TRIP_INFO['date']}</p>
+</div>
+
 <div class="container">
-    <header>
-        <h1>峴港·巴拿山·會安 專屬六人盛夏之旅</h1>
-        <p>🗓 2026/07/31 ~ 2026/08/03 (4天3夜)</p>
-    </header>
     <div class="tabs">
-        <button class="tab-btn active" onclick="openTab(event, 'itinerary')">📋 4天3夜行程</button>
-        <button class="tab-btn" onclick="openTab(event, 'hotels')">🏨 候選飯店比較表</button>
+        <button class="tab-btn active" onclick="openTab(event, 'itinerary')">📋 瀏覽行程</button>
+        <button class="tab-btn" onclick="openTab(event, 'hotels')">🏨 飯店候選名單</button>
     </div>
     
     <div id="itinerary" class="tab-content active">
+"""
 
+# 渲染行程
+for day_title, day_data in ITINERARY.items():
+    html_template += f"""
         <div class="day-section">
-            <h2 class="day-title">☀️ Day 1 (7/31 五) | 峴港啟航、美溪黃昏與限定龍橋夜</h2>
+            <h2 class="day-title">☀️ {day_title}</h2>
             <table>
                 <thead><tr><th class="time-col">時間</th><th>行程項目</th><th>地圖與備註</th></tr></thead>
-                <tbody>
+                <tbody>"""
+    for item in day_data["schedule"]:
+        map_link_html = (
+            f'<a class="map-btn" href="{item["link"]}" target="_blank">📍 地圖導航</a>'
+            if "link" in item
+            else ""
+        )
+        html_template += f"""
                     <tr>
-                        <td class="time-col">09:45 - 12:00</td>
-                        <td><strong>飛機起飛 ✈️</strong></td>
-                        <td>搭乘班機前往峴港國際機場。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">12:00 - 13:30</td>
-                        <td><strong>抵達峴港、出關並前往飯店</strong></td>
-                        <td>出關完成後搭乘 GrabCar 前往飯店寄存行李。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">13:30 - 15:00</td>
-                        <td><strong>午餐：Thìa Gỗ Restaurant</strong></td>
-                        <td>道地中越古風菜餚，推薦：會安風味煎餅、古法烤肉串。<br><a class="map-link" href="https://maps.google.com/?q=Thia+Go+Restaurant+Danang" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">15:00 - 17:30</td>
-                        <td><strong>飯店休息與參觀 🛌</strong></td>
-                        <td>辦理入住、避開午後最炙熱的夏日太陽。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">17:30 - 18:30</td>
-                        <td><strong>美溪沙灘散步 My Khe Beach</strong></td>
-                        <td>精選黃昏時刻，氣溫最舒適，看金黃色落日與細白沙灘。<br><a class="map-link" href="https://maps.google.com/?q=My+Khe+Beach+Danang" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">18:30 - 19:30</td>
-                        <td><strong>越式洗頭舒壓體驗 💆‍♂️</strong></td>
-                        <td>推薦美溪沙灘周邊精品店（如：Seoul Barber Shop），洗去疲憊、吹整精緻造型。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">19:30 - 21:00</td>
-                        <td><strong>晚餐：Nhà Hàng Biển Việt 海鮮料理</strong></td>
-                        <td>當地口碑極佳的道地海鮮大餐。<br><a class="map-link" href="https://maps.google.com/?q=Bien+Viet+Restaurant+Danang" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">21:00 - 21:30</td>
-                        <td><strong>龍橋噴火表演 Dragon Bridge</strong></td>
-                        <td>週五限定奇景！21:00 現場看巨龍噴火噴水，極具震撼力。<br><a class="map-link" href="https://maps.google.com/?q=Dragon+Bridge+Danang" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">21:30+</td>
-                        <td><strong>深夜放鬆：Heart Spa 按摩</strong></td>
-                        <td>營業至凌晨 02:00，享受頂級精油熱石全身舒壓。<br><a class="map-link" href="https://maps.google.com/?q=Heart+Spa+Danang" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="visual-grid">
+                        <td class="time-col">⏱ {item['time']}</td>
+                        <td><strong>{item['title']}</strong></td>
+                        <td>{item['desc']}{map_link_html}</td>
+                    </tr>"""
+    html_template += """\n                </tbody>\n            </table>\n            <div class="visual-grid">"""
+    for img in day_data["images"]:
+        html_template += f"""
                 <div class="img-card">
-                    <div class="img-placeholder" style="background-image: url('https://tluxe-aws.hmgcdn.com/public/article/2017/atl_20190923175245_504.JPG');"></div>
-                    <div class="img-desc">美溪沙灘 蔚藍海景白沙灘</div>
-                </div>
-                <div class="img-card">
-                    <div class="img-placeholder" style="background-image: url('https://starworldtour.com/wp-content/uploads/2025/02/DragonBridgeFire-28.jpg');"></div>
-                    <div class="img-desc">龍橋璀璨夜色與週末噴火奇景</div>
-                </div>
-            </div>
-        </div>
-        <div class="day-section">
-            <h2 class="day-title">☀️ Day 2 (8/1 六) | 震撼巴拿山一日遊、高空城堡大冒險</h2>
-            <table>
-                <thead><tr><th class="time-col">時間</th><th>行程項目</th><th>地圖與備註</th></tr></thead>
-                <tbody>
-                    <tr>
-                        <td class="time-col">06:30 - 07:30</td>
-                        <td><strong>飯店早餐 ☕️</strong></td>
-                        <td>享用飯店晨間美食，補滿體力。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">07:30 - 08:30</td>
-                        <td><strong>包車出發前往巴拿山 Ba Na Hills</strong></td>
-                        <td>07:30 發車，完美避開 09:30 抵達的旅行團海流。<br><a class="map-link" href="https://maps.google.com/?q=Ba+Na+Hills" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">08:30 - 12:00</td>
-                        <td><strong>跨世紀景觀：高空纜車 ➔ 佛手黃金橋</strong></td>
-                        <td>率先登上黃金佛手橋拍照，此時霧氣初散、人潮最少。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">12:00 - 13:00</td>
-                        <td><strong>午餐：山頂景區餐廳</strong></td>
-                        <td>於法國村內精選多國百匯或德式啤酒屋自由用餐。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">13:00 - 15:30</td>
-                        <td><strong>法式復古小鎮 French Village 雲端探險</strong></td>
-                        <td>中世紀歐式古堡、高山過山車、室內巨型遊樂園爽玩。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">15:30 - 17:30</td>
-                        <td><strong>下山纜車 ➔ 返回市區飯店盥洗</strong></td>
-                        <td>安全下山、回飯店洗去疲憊，重新補妝準備吃晚餐。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">18:00+</td>
-                        <td><strong>晚餐：NHÀ BẾP CHỢ HÀN (韓市場廚房)</strong></td>
-                        <td>人氣超高，推薦：蔥油大扇貝、現烤大蝦、越式特色炒飯。<br><a class="map-link" href="https://maps.google.com/?q=Nha+Bep+Cho+Han" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="visual-grid">
-                <div class="img-card">
-                    <div class="img-placeholder" style="background-image: url('https://mkadventures.tw/wp-content/uploads/2026/01/b1836aaa94f988ba20557cf1f864718f.webp');"></div>
-                    <div class="img-desc">雲霧之巔 巴拿山黃金佛手橋</div>
-                </div>
-            </div>
-        </div>
-        <div class="day-section">
-            <h2 class="day-title">☀️ Day 3 (8/2 日) | 會安古鎮黃色美學、流光水燈之夜</h2>
-            <table>
-                <thead><tr><th class="time-col">時間</th><th>行程項目</th><th>地圖與備註</th></tr></thead>
-                <tbody>
-                    <tr>
-                        <td class="time-col">09:30 - 12:00</td>
-                        <td><strong>會安古鎮深度漫遊 Hoi An Town</strong></td>
-                        <td>慢步黃色古牆、逛文青手工皮件與五彩燈籠店。<br><a class="map-link" href="https://maps.google.com/?q=Hoi+An+Ancient+Town" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">12:00 - 14:00</td>
-                        <td><strong>午餐：Morning Glory Origin</strong></td>
-                        <td>殿堂級老店！必點白玫瑰、高樓麵、特色炸餛飩。<br><a class="map-link" href="https://maps.google.com/?q=Morning+Glory+Origin+Hoi+An" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">14:00 - 15:00</td>
-                        <td><strong>下午茶：Faifo Coffee 天台俯瞰</strong></td>
-                        <td>直奔超夯三樓露台，拍經典的會安層疊黃色屋頂全景。<br><a class="map-link" href="https://maps.google.com/?q=Faifo+Coffee+Hoi+An" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">15:00 - 16:30</td>
-                        <td><strong>會安特色精緻古風 Spa 享樂 💆‍♀️</strong></td>
-                        <td>享受當地知名草本按摩（如：Metta Spa），在高溫午後極致放鬆。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">16:30 - 19:00</td>
-                        <td><strong>秋盆河夕陽 ➔ 傳統小船夜放水燈</strong></td>
-                        <td>入夜後萬盞燈籠同時亮起。搭乘手搖木船，在秋盆河畔放水燈求願。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">19:00 - 20:30</td>
-                        <td><strong>晚餐：Mango Mango 河畔絕景餐廳</strong></td>
-                        <td>秋盆河夜景第一排，主打高質感新穎越式創意料理。<br><a class="map-link" href="https://maps.google.com/?q=Mango+Mango+Hoi+An" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">20:30 - 22:00</td>
-                        <td><strong>結束包車、平安返抵峴港飯店</strong></td>
-                        <td>舒適乘車返回市區飯店休息。</td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="visual-grid">
-                <div class="img-card">
-                    <div class="img-placeholder" style="background-image: url('https://www.agoda.com/wp-content/uploads/2024/05/hoi-an-1-1244x700.jpg');"></div>
-                    <div class="img-desc">會安古鎮 百年黃牆與絕美燈籠街</div>
-                </div>
-            </div>
-        </div>
-        <div class="day-section">
-            <h2 class="day-title">☀️ Day 4 (8/3 一) | 極致工業風咖啡、春捲圓滿收尾</h2>
-            <table>
-                <thead><tr><th class="time-col">時間</th><th>行程項目</th><th>地圖與備註</th></tr></thead>
-                <tbody>
-                    <tr>
-                        <td class="time-col">10:00 - 11:30</td>
-                        <td><strong>晨間沙灘最後巡禮 🌊</strong></td>
-                        <td>踩踩細沙，享受峴港最後一抹晨光。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">11:30 - 12:15</td>
-                        <td><strong>飯店退房、行李寄存辦理</strong></td>
-                        <td>輕鬆辦理完成，迎接最後一輪美食。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">12:15 - 13:30</td>
-                        <td><strong>午餐：Bếp Cuốn Da Nang</strong></td>
-                        <td>網美庭園風，招牌菜是超巨型精緻越式春捲大拼盤。<br><a class="map-link" href="https://maps.google.com/?q=Bep+Cuon+Da+Nang" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">13:40 - 15:00</td>
-                        <td><strong>極致感官：43 Factory Coffee Roaster</strong></td>
-                        <td>全城最強、懸空玻璃屋精品單品咖啡聖地。<br><a class="map-link" href="https://maps.google.com/?q=43+Factory+Coffee+Roaster" target="_blank">📍 Google Map</a></td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">15:00 - 15:30</td>
-                        <td><strong>返飯店提行李 ➔ 飛速抵達機場</strong></td>
-                        <td>市區至機場僅 15 分鐘，時間充裕不慌忙。</td>
-                    </tr>
-                    <tr>
-                        <td class="time-col">17:30</td>
-                        <td><strong>飛機起飛，平安返台 ✈️</strong></td>
-                        <td>滿載美好回憶與伴手禮回溫暖的家。</td>
-                    </tr>
-                </tbody>
-            </table>
-            <div class="visual-grid">
-                <div class="img-card">
-                    <div class="img-placeholder" style="background-image: url('https://tluxe-aws.hmgcdn.com/public/article/2017/atl_20190923175245_504.JPG');"></div>
-                    <div class="img-desc">43 Factory 標誌性工業風極簡玻璃屋</div>
-                </div>
-            </div>
-        </div>
+                    <div class="img-placeholder" style="background-image: url('{img['url']}');"></div>
+                    <div class="img-desc">{img['desc']}</div>
+                </div>"""
+    html_template += """\n            </div>\n        </div>"""
+
+html_template += """
     </div>
     <div id="hotels" class="tab-content">
         <div class="day-section">
-            <h2 class="day-title">🏨 峴港 6 間候選飯店真實對比（點擊到Google Map）</h2>
-            <div class="hotel-showcase-grid">
-                <div class="hotel-card">
-                    <div class="hotel-card-img" style="background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAH6g44-FaIPQkJCmgSdeTc8UQFS6HUNUaSiTUY7SIkU06lJusUT3wCO2n8Yz9jVmfnwRCTcf4lfsMzQo2X1vorExL8l_gdwH1EmOB1tiI3pQBrQA35L7rFKchuqoWzlwMdiZjHb3yJVajEc=w324-h312-n-k-no');"></div>
+            <h2 class="day-title">🏨 峴港 6 間候選飯店真實對比（點擊看地圖）</h2>
+            <div class="hotel-showcase-grid">"""
+
+# 渲染飯店
+for h in HOTELS:
+    # 標籤文字調整：改為已先預訂房間可免費取消
+    rec_tag = (
+        '<div class="hotel-tag-booked">🔔 已先預訂 (可免費取消)</div>' if h["is_booked"] else ""
+    )
+    # 當是預訂飯店時（voco 和 Sala），加上蔚藍色外框與精緻發光陰影
+    card_style = (
+        ' style="border: 2px solid var(--primary-color); box-shadow: 0 6px 20px rgba(43, 95, 140, 0.15);"'
+        if h["is_booked"]
+        else ""
+    )
+    bullets_html = "".join([f"<li>{b}</li>" for b in h["bullets"]])
+
+    html_template += f"""
+                <div class="hotel-card"{card_style}>
+                    <div class="hotel-card-img" style="background-image: url('{h['img']}');">{rec_tag}</div>
                     <div class="hotel-card-content">
-                        <h3 class="hotel-card-title"><a href="https://maps.google.com/?q=Hyatt+Regency+Danang+Resort" target="_blank">1. Hyatt Regency Danang Resort 🔗</a></h3>
-                        <div class="hotel-meta-row"><span class="badge badge-yellow">🟡 交通：中等 (偏南區)</span><span class="hotel-price">$6,500 - $9,000</span></div>
-                        <ul class="hotel-bullets"><li>國際五星巨型奢華渡假村，滿滿的椰子樹、私人大沙灘與超巨大宮殿風泳池。</li><li>極度奢華大氣、完全與世隔絕的頂級享受。</li><li>房價非常高，且進市區吃海鮮、看龍橋要多叫 15 分鐘 Grab。</li></ul>
+                        <h3 class="hotel-card-title"><a href="{h['link']}" target="_blank">{h['name']} 🔗</a></h3>
+                        <div class="hotel-meta-row"><span class="badge {h['traffic_class']}">{h['traffic']}</span><span class="hotel-price">{h['price']}</span></div>
+                        <ul class="hotel-bullets">{bullets_html}</ul>
                     </div>
-                </div>
-                <div class="hotel-card">
-                    <div class="hotel-card-img" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/827147178.jpg?k=325e836951462d410e989d58022e2776de7e77ed060597a90c4108c1a7ee7293&o=');"></div>
-                    <div class="hotel-card-content">
-                        <h3 class="hotel-card-title"><a href="https://maps.google.com/?q=voco+Ma+Belle+Danang" target="_blank">2. voco Ma Belle Danang by IHG 🔗</a></h3>
-                        <div class="hotel-meta-row"><span class="badge badge-green">🟢 交通：優異 (沙灘一線)</span><span class="hotel-price">$3,200 - $4,500</span></div>
-                        <ul class="hotel-bullets"><li>洲際集團全新奢華潮牌。外觀是一棟摩天海景大樓，裝潢採用大膽的黃藍色交織，年輕有設計感。</li><li>頂樓高空無邊際泳池極度震撼，有高空酒吧夜景。</li><li>網美打卡人流非常密集。</li></ul>
-                    </div>
-                </div>
-                <div class="hotel-card" style="border: 2px solid var(--accent-color); background-color: #FAF9F6;">
-                    <div class="hotel-card-img" style="background-image: url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAH9kfWO38Sm8JxCOcuNSFuLNXZ494tRrjSC0JHQ72tpk8V9srVzLNGfL0qFPyNofDcmKmf9gOn7s_vEdD3sU1spUq0ennqPgDSdO_zLyL5BCFbaGr3xqQaXsQo7m293Lip9-Lb4ew=s1360-w1360-h1020-rw');"><div class="hotel-tag-recommend">👑 團隊強烈首選</div></div>
-                    <div class="hotel-card-content">
-                        <h3 class="hotel-card-title"><a href="https://maps.google.com/?q=Sala+Danang+Beach+Hotel" target="_blank">3. Sala Danang Beach Hotel 🔗</a></h3>
-                        <div class="hotel-meta-row"><span class="badge badge-green">🟢 交通：極優 (黃金核心)</span><span class="hotel-price">$1,600 - $2,500</span></div>
-                        <ul class="hotel-bullets"><li>開設在沙灘第一排的經典不敗網美高空飯店。最著名的就是頂樓天際線無邊際泳池。</li><li>CP值高到爆炸，頂樓看夕陽無敵。過馬路就是海灘，離海鮮、深夜按摩都近在咫尺。</li><li>早餐時段容易遇到較多觀光客。</li></ul>
-                    </div>
-                </div>
-                <div class="hotel-card">
-                    <div class="hotel-card-img" style="background-image: url('https://pix10.agoda.net/hotelImages/7243073/-1/2c23bff22987ee68884d4f4996df672a.png?ca=9&ce=1&s=414x232');"></div>
-                    <div class="hotel-card-content">
-                        <h3 class="hotel-card-title"><a href="https://maps.google.com/?q=Le+Sands+Oceanfront+Danang" target="_blank">4. Le Sands Oceanfront Danang 🔗</a></h3>
-                        <div class="hotel-meta-row"><span class="badge badge-yellow">🟡 交通：中等 (位置偏北)</span><span class="hotel-price">$2,000 - $2,800</span></div>
-                        <ul class="hotel-bullets"><li>質感高雅的小豪宅風海景飯店。主打現代木質調與冷色系大理石交錯的高級低調感。</li><li>環境比 Sala 安靜許多，全房型採光好、看海視野完全沒有死角。</li><li>位於美溪沙灘最北端，每次往返市區與龍橋車程會多出 5-7 分鐘。</li></ul>
-                    </div>
-                </div>
-                <div class="hotel-card">
-                    <div class="hotel-card-img" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/752472769.jpg?k=68e92baccdf1c1080b1a4c05daa58422c7349aaaa87e6a210f7f0c04cb91cf3c&o=');"></div>
-                    <div class="hotel-card-content">
-                        <h3 class="hotel-card-title"><a href="https://maps.google.com/?q=Hotel+Chavana+Da+Nang" target="_blank">5. Hotel Chavana Da Nang 🔗</a></h3>
-                        <div class="hotel-meta-row"><span class="badge badge-green">🟢 交通：優異 (核心二線)</span><span class="hotel-price">$1,500 - $2,200</span></div>
-                        <ul class="hotel-bullets"><li>2025 全新落成的精緻商務精品飯店。室內裝潢偏向現代輕奢、金屬線條與極簡未來感。</li><li>設施全新沒有老舊感，設備最新、乾淨，且員工服務熱情評價極高。</li><li>開在沙灘第一排正後方的巷子內，海景會被遮擋，且沒有超大露天大泳池。</li></ul>
-                    </div>
-                </div>
-                <div class="hotel-card">
-                    <div class="hotel-card-img" style="background-image: url('https://cf.bstatic.com/xdata/images/hotel/max1024x768/847977271.jpg?k=13594f925954fe562e3b48a16058cf702b774f26bd9b45df4108617e75ecc6e3&o=');"></div>
-                    <div class="hotel-card-content">
-                        <h3 class="hotel-card-title"><a href="https://maps.google.com/?q=Ciao+Boutique+Danang" target="_blank">6. Ciao Boutique Danang 🔗</a></h3>
-                        <div class="hotel-meta-row"><span class="badge badge-green">🟢 交通：優異 (近南側沙灘)</span><span class="hotel-price">$1,800 - $2,500</span></div>
-                        <ul class="hotel-bullets"><li>2026 年 4 月最新開幕！裝潢主打法式殖民與現代越南文青風的完美融合。</li><li>裝潢風格全網最文青有格調、絕對保證乾淨、拍照極度出片。</li><li>剛開幕不久，團隊服務流程可能仍在磨合期。</li></ul>
-                    </div>
-                </div>
+                </div>"""
+
+html_template += """
             </div>
         </div>
     </div>
@@ -411,4 +609,9 @@
     }
 </script>
 </body>
-</html>
+</html>"""
+
+# 輸出檔案
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_template)
+print("修改成功！已將標籤更新為免費取消狀態，並成功框出 voco 與 Sala 飯店。")
